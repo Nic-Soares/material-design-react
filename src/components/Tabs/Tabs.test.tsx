@@ -97,22 +97,22 @@ describe("Tabs", () => {
   });
 });
 
-describe("Tabs bar", () => {
-  function Bar(props: { sticky?: boolean; size?: TabsBarSize }) {
-    return (
-      <Tabs variant="bar" size={props.size} defaultValue="overview">
-        <TabList aria-label="Project" sticky={props.sticky}>
-          <Tab value="overview">Overview</Tab>
-          <Tab value="features">Features</Tab>
-          <Tab value="setup">Setup</Tab>
-        </TabList>
-        <TabPanel value="overview">Overview content</TabPanel>
-        <TabPanel value="features">Features content</TabPanel>
-        <TabPanel value="setup">Setup content</TabPanel>
-      </Tabs>
-    );
-  }
+function Bar(props: { sticky?: boolean; size?: TabsBarSize }) {
+  return (
+    <Tabs variant="bar" size={props.size} defaultValue="overview">
+      <TabList aria-label="Project" sticky={props.sticky}>
+        <Tab value="overview">Overview</Tab>
+        <Tab value="features">Features</Tab>
+        <Tab value="setup">Setup</Tab>
+      </TabList>
+      <TabPanel value="overview">Overview content</TabPanel>
+      <TabPanel value="features">Features content</TabPanel>
+      <TabPanel value="setup">Setup content</TabPanel>
+    </Tabs>
+  );
+}
 
+describe("Tabs bar", () => {
   it("keeps the tab roles; the selection pill's copy is hidden", async () => {
     const { container } = render(<Bar />);
 
