@@ -1,0 +1,59 @@
+/* M3 Expressive toolbar, from the Material 3 Design Kit (Toolbar): floating
+   is a full-round pill at elevation 3, 64px thick, 8px padding, 4px between
+   items; docked spans its container, flat, with 16px padding. */
+
+.toolbar {
+  --_thickness: 64px;
+  --_padding: 8px;
+  --_gap: 4px;
+  --_container: var(--md-sys-color-surface-container);
+  --_content: var(--md-sys-color-on-surface-variant);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  background-color: var(--_container);
+  color: var(--_content);
+}
+
+/* --- Variants --- */
+
+.floating {
+  inline-size: fit-content;
+  padding: var(--_padding);
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+.floating.horizontal {
+  flex-direction: row;
+  block-size: var(--_thickness);
+}
+
+.floating.vertical {
+  flex-direction: column;
+  inline-size: var(--_thickness);
+}
+
+.docked {
+  --_padding: 16px;
+
+  inline-size: 100%;
+  block-size: var(--_thickness);
+  padding-inline: var(--_padding);
+  justify-content: space-between;
+}
+
+/* --- Colors --- */
+
+.vibrant {
+  --_container: var(--md-sys-color-primary-container);
+  --_content: var(--md-sys-color-on-primary-container);
+}
+
+@media (forced-colors: active) {
+  .toolbar {
+    border: 1px solid CanvasText;
+  }
+}

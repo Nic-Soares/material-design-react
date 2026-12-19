@@ -108,6 +108,13 @@ export {
   type TabsVariant,
 } from "./Tabs/Tabs";
 export {
+  Toolbar,
+  type ToolbarColor,
+  type ToolbarOrientation,
+  type ToolbarProps,
+  type ToolbarVariant,
+} from "./Toolbar/Toolbar";
+export {
   Tooltip,
   type TooltipPlacement,
   type TooltipProps,
