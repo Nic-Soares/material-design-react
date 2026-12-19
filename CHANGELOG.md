@@ -1,5 +1,15 @@
 # @nic-soares/material-design-react
 
+## 0.4.0
+
+### Minor Changes
+
+- 40674c8: New `Carousel` and `CarouselItem`: the M3 carousel in the `multi-browse`, `uncontained` and `hero` layouts. The hero layout is the portfolio's `ProjectCarousel`, without its content: one large item between 56px compressed ones, which bring themselves to the middle when pressed or swiped. Items take `media` and content as props; the labels come from props too.
+- 5b2e318: New `Fab`: the M3 floating action button in four sizes (`small` 40px, `regular` 56px, `medium` 80px, `large` 96px) and six colors, with the icon as a slot. With `label` it is an extended FAB; with `href` it renders an `<a>`, as `Button` does. It fits a `NavigationRail`'s `header`.
+- cb048fd: `NavigationRail` takes a `footer`: pinned to the bottom of the rail, under the items, for up to two `IconButton`s with actions that aren't destinations, such as the language and the theme. The rail's bottom padding is now 56px, as in the Material 3 Design Kit (it was 16px).
+- 88114d7: `Tabs` takes `variant="bar"`: the portfolio's Tab Bar, a row of pill tabs sharing a surface-variant bar, with a primary selection pill that slides to the selected tab, in three sizes (`size`: `small`, `medium`, `large`, or `responsive` by window size class). `TabList` takes `sticky` for it: the bar sticks at `--md-tabs-sticky-top` and, once stuck, shrinks to the small size. Same roles and keyboard as the M3 tabs. `FocusRing` takes a `className`.
+- 6a5bf08: New `Toolbar`: the M3 Expressive toolbar, `floating` (a pill at elevation 3, horizontal or vertical) or `docked` (full width, flat), in the `standard` or `vibrant` color. As a `div` it is an ARIA `toolbar` with one Tab stop and arrow-key navigation; with `as="nav"` it is a navigation landmark for a row of links, as the portfolio's Dock.
+
 ## 0.3.0
 
 ### Minor Changes
