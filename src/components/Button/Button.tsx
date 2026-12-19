@@ -7,11 +7,7 @@ import { useControllableState } from "../../internal/useControllableState";
 import styles from "./Button.module.css";
 
 export type ButtonVariant =
-  | "filled"
-  | "tonal"
-  | "outlined"
-  | "text"
-  | "elevated";
+  "filled" | "tonal" | "outlined" | "text" | "elevated";
 export type ButtonSize = "xsmall" | "small" | "medium" | "large" | "xlarge";
 export type ButtonShape = "round" | "square";
 
