@@ -1,0 +1,28 @@
+flowchart TB
+  mcu["Material Color Utilities<br/>source colour #6750A4"]
+  springs["M3 Expressive springs<br/>damping · stiffness"]
+  gen["scripts/<br/>token generators"]
+  tokens["src/tokens/<br/>--md-sys-* CSS variables"]
+  found["src/foundations/<br/>ripple · state layer · focus ring"]
+  comps["src/components/<br/>22 component families"]
+  color["src/color/<br/>createScheme · applyScheme"]
+  vite["Vite library mode<br/>Lightning CSS · tsc"]
+  dist[("npm package<br/>index.js · color.js · styles.css")]
+  sb["Storybook<br/>docs on Cloudflare Workers"]
+
+  mcu --> gen
+  springs --> gen
+  gen --> tokens
+  tokens --> found
+  found --> comps
+  tokens --> comps
+  comps --> vite
+  color --> vite
+  mcu --> color
+  vite --> dist
+  comps --> sb
+
+  class mcu,springs neutral
+  class gen,vite secondary
+  class tokens,color tertiary
+  class found,comps,dist,sb primary
