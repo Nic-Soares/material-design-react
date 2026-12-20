@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Nic-Soares/my-portfolio/develop/shared/schema/project.v1.json",
+  "schemaVersion": 1,
+  "slug": "material-design-react",
+  "areas": [
+    "Frontend",
+    "Design"
+  ],
+  "order": 30,
+  "hero": {
+    "image": "images/hero.webp"
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Nic-Soares/my-portfolio/develop/shared/schema/content.v1.json",
+  "name": "Material Design React",
+  "description": "An open-source React library that implements Material Design 3 and M3 Expressive with native elements, accessible by default and themed with plain CSS variables.",
+  "context": "Open-source library",
+  "heroAlt": "The library's Storybook on the Theme page: a source colour picker and the light and dark colour schemes generated from it, with the component list in the sidebar",
+  "facts": [
+    {
+      "label": "Role",
+      "value": "Solo developer — API design, M3 implementation, tests, releases"
+    },
+    {
+      "label": "Stack",
+      "value": "React 19 · TypeScript · Vite · Lightning CSS · Storybook · Vitest"
+    },
+    {
+      "label": "Year",
+      "value": "2026"
+    },
+    {
+      "label": "Scope",
+      "value": "22 component families, design tokens and a runtime colour API, on npm"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "sidebarItems": [
+        {
+          "label": "What it is",
+          "anchorId": "what-it-is"
+        },
+        {
+          "label": "Principles",
+          "anchorId": "principles"
+        },
+        {
+          "label": "What's in it",
+          "anchorId": "contents"
+        }
+      ],
+      "content": [
+        {
+          "type": "intro",
+          "id": "what-it-is",
+          "text": "Material Design React is a component library that follows the [Material Design 3](https://m3.material.io) specification, including M3 Expressive. It started as the components of this portfolio, pulled out into a package of their own so that any React app can use them: buttons, chips, menus, tabs, dialogs, a date range picker, navigation, a carousel. It is published on npm as `@nic-soares/material-design-react`, with every component documented in Storybook."
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Principles",
+          "id": "principles"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Material Design 3 is the specification.** Anatomy, variants, states and token names follow M3; any departure is documented with the component.",
+            "**Native first.** Each component renders the right HTML element — `<button>`, `<a>`, `<dialog>`, `<input>` — and forwards its native props, `ref` and `aria-*` attributes.",
+            "**Accessible by default.** Keyboard, focus, roles and contrast are part of every component, and tested.",
+            "**You own the theme.** Components read only `--md-sys-*` CSS variables: change the values and every component follows, with no JavaScript theme provider.",
+            "**No app dependencies.** No router, i18n or icon font is imposed: text and icons come in through props, and links render through any router."
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "What's in it",
+          "id": "contents"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**22 component families** (34 exported components): buttons, icon buttons, connected button groups and FABs; cards, chips and dividers; menus, select and search bar; tabs, toolbar, top app bar, navigation bar, rail and drawer; dialog, tooltip, carousel, date range picker; linear and circular progress, skeleton",
+            "**Design tokens** for colour, type scale, shape, elevation, state layers, motion and window size classes",
+            "**Foundations** every interactive component shares: ripple, state layer, focus ring and icon slot",
+            "**A `/color` entry point** that builds a full scheme from any source colour at runtime"
+          ]
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "image",
+                "src": "images/screen-date-range-picker.webp",
+                "alt": "The date range picker open under its field, with December 17 to 23 selected in the calendar and Cancel and OK buttons",
+                "aspectRatio": "3 / 2",
+                "caption": "The date range picker follows the WAI-ARIA date grid and takes its month and day names from the locale"
+              }
+            ],
+            [
+              {
+                "type": "image",
+                "src": "images/screen-buttons-dark.webp",
+                "alt": "Tonal buttons with a star icon in the five sizes, from extra small to extra large, on the dark theme",
+                "aspectRatio": "3 / 2",
+                "caption": "The M3 Expressive button sizes, in the dark theme"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "sidebarItems": [
+        {
+          "label": "How it's built",
+          "anchorId": "how-its-built"
+        },
+        {
+          "label": "Colour",
+          "anchorId": "colour"
+        },
+        {
+          "label": "Motion",
+          "anchorId": "motion"
+        },
+        {
+          "label": "Tech stack",
+          "anchorId": "tech-stack"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "How it's built",
+          "id": "how-its-built"
+        },
+        {
+          "type": "paragraph",
+          "text": "One package at the repository root. The tokens are CSS custom properties, some generated by scripts; the foundations (ripple, state layer, focus ring) are built on them, and the components on both. Vite in library mode bundles two ESM entry points — the components and `/color` — and a single `styles.css`; `tsc` writes the type declarations. React and Material Color Utilities stay outside the bundle, installed next to it."
+        },
+        {
+          "type": "image",
+          "src": "images/architecture.svg",
+          "alt": "Diagram: Material Color Utilities and the M3 Expressive springs feed the token generators, which write the --md-sys-* CSS variables; the foundations and the components read them; the components and the /color entry point go through Vite into the npm package, and the components into the Storybook docs",
+          "aspectRatio": "3 / 4"
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Colour from one source colour",
+          "id": "colour"
+        },
+        {
+          "type": "paragraph",
+          "text": "The default scheme is generated with [Material Color Utilities](https://github.com/material-foundation/material-color-utilities) exactly as Material Theme Builder does, from the M3 baseline `#6750A4`: every colour role as a `--md-sys-color-*` variable, light and dark through CSS `light-dark()`, in standard, medium and high contrast. The theme follows the system; `data-theme` and `data-contrast` pin it on any element, so a region can use the other theme. The `/color` entry point does the same at runtime from any colour, with Theme Builder's 2021 colours or the 2025 M3 Expressive ones — and apps that don't import it don't load it."
+        },
+        {
+          "type": "code",
+          "title": "Theme from any colour",
+          "language": "tsx",
+          "code": "import { applyScheme } from \"@nic-soares/material-design-react/color\";\n\napplyScheme(document.documentElement, { sourceColor: \"#63A002\" });"
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Motion as springs",
+          "id": "motion"
+        },
+        {
+          "type": "paragraph",
+          "text": "M3 Expressive moves things with springs, defined by a damping ratio and a stiffness. CSS has no springs, so a script simulates each one and writes it as a `linear()` easing plus the time it takes to settle: `--md-sys-motion-spring-{fast,default,slow}-{spatial,effects}`. Spatial springs may overshoot; effects springs don't. `data-motion=\"standard\"` switches to the calmer standard springs, and the animated components honour `prefers-reduced-motion`."
+        },
+        {
+          "type": "table",
+          "id": "tech-stack",
+          "headers": [
+            "Layer",
+            "Technology"
+          ],
+          "rows": [
+            [
+              "Components",
+              "React 19 (peer dependency) · TypeScript"
+            ],
+            [
+              "Styles",
+              "CSS Modules · Lightning CSS · `--md-sys-*` custom properties"
+            ],
+            [
+              "Colour",
+              "Material Color Utilities"
+            ],
+            [
+              "Build",
+              "Vite library mode (ESM) · `tsc` for declarations"
+            ],
+            [
+              "Docs",
+              "Storybook with the accessibility addon, on Cloudflare Workers"
+            ],
+            [
+              "Quality",
+              "Vitest · Testing Library · axe-core · Biome · GitHub Actions"
+            ],
+            [
+              "Releases",
+              "Changesets · npm trusted publishing with provenance"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Quality",
+      "sidebarItems": [
+        {
+          "label": "Definition of done",
+          "anchorId": "definition-of-done"
+        },
+        {
+          "label": "Tests & accessibility",
+          "anchorId": "tests"
+        },
+        {
+          "label": "CI & releases",
+          "anchorId": "ci-releases"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "A definition of done for every component",
+          "id": "definition-of-done"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Follows its M3 spec page — anatomy, variants, states, measurements — and documents any departure",
+            "Renders the right native element and forwards native props and `ref`",
+            "Reads only `--md-sys-*` tokens; text, icons and navigation come from props",
+            "Keyboard and focus work, roles and `aria-*` are right, and axe passes in both themes",
+            "Tests cover its behaviour, states and accessibility; a Storybook page shows every variant and state, in light and dark",
+            "A changeset describes it for the release notes"
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Tests and accessibility",
+          "id": "tests"
+        },
+        {
+          "type": "paragraph",
+          "text": "**235 tests in 34 files** run with Vitest and Testing Library. Every component test also runs axe-core on what it renders, in light and in dark; colour contrast, which jsdom can't measure, is checked by the accessibility addon in Storybook, in a real browser. Keyboard behaviour follows the WAI-ARIA patterns — tabs, menu, select-only combobox, date grid, toolbar — and is covered by the tests."
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "CI and releases",
+          "id": "ci-releases"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every pull request runs the same pipeline on GitHub Actions:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "What it guarantees"
+          ],
+          "rows": [
+            [
+              "Biome · type check",
+              "Lint, format and types are clean"
+            ],
+            [
+              "Generated tokens",
+              "The committed colour and motion tokens are what the generators produce"
+            ],
+            [
+              "Tests with coverage",
+              "Behaviour and accessibility"
+            ],
+            [
+              "Build · smoke test",
+              "The packed library installs in a clean Vite app, keeps its styles and tree-shakes what isn't used"
+            ],
+            [
+              "Storybook build",
+              "A broken story fails the pull request"
+            ],
+            [
+              "`npm pack --dry-run`",
+              "The tarball holds only what consumers need"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Versions and release notes come from Changesets. Publishing a GitHub Release runs the checks again and stages the version on npm through trusted publishing (OIDC, no stored token, with provenance); it only goes public after the owner approves it with 2FA. Every merge to `main` redeploys the docs."
+        }
+      ]
+    },
+    {
+      "id": "repository",
+      "title": "Repository",
+      "sidebarItems": [
+        {
+          "label": "Install & links",
+          "anchorId": "install-links"
+        },
+        {
+          "label": "Key decisions",
+          "anchorId": "key-decisions"
+        },
+        {
+          "label": "Next steps",
+          "anchorId": "next-steps"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Install & links",
+          "id": "install-links"
+        },
+        {
+          "type": "paragraph",
+          "text": "Needs React 19 and a browser with CSS `light-dark()`: Chrome or Edge 123, Firefox 120, Safari 17.5 or later. Import the stylesheet once, at the root of the app, then the components."
+        },
+        {
+          "type": "code",
+          "title": "Install and use",
+          "language": "tsx",
+          "code": "// npm install @nic-soares/material-design-react\nimport \"@nic-soares/material-design-react/styles.css\";\nimport { Button } from \"@nic-soares/material-design-react\";\n\nexport function App() {\n  return <Button variant=\"filled\">Save</Button>;\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Source code — [GitHub](https://github.com/Nic-Soares/material-design-react)",
+            "Package — [npm](https://www.npmjs.com/package/@nic-soares/material-design-react)",
+            "Documentation — [Storybook](https://material-design-react.nicolassoares-santos.workers.dev)"
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Key decisions & outcome",
+          "id": "key-decisions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Tokens are the theming contract.** Components read only M3 system tokens, so theming is plain CSS: no provider, no context, and nested themes work by setting an attribute.",
+            "**Native-first API.** A `Dialog` is a modal `<dialog>`, a `Button` with `href` is an `<a>`, a `Select` submits with its form: the platform does the focus trapping, inert background and form handling.",
+            "**Icons are slots, not a font.** The library ships no icon font and no font files; any icon set fits.",
+            "**Runtime colour in its own entry point.** Material Color Utilities only loads in apps that import `/color`.",
+            "**Copied faithfully where it exists.** The ripple is a port of Material Web's (Apache-2.0, with its notice shipped in the package)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is four releases on npm, from `0.1.0` to `0.4.0`, each with its changelog, and six architecture decision records explaining the choices above. The library stays at `0.x` while the API settles: a breaking change bumps the minor version."
+        },
+        {
+          "type": "header",
+          "level": 3,
+          "text": "Next steps",
+          "id": "next-steps"
+        },
+        {
+          "type": "list",
+          "items": [
+            "This portfolio consumes the library instead of its own copies of the components",
+            "Roving keyboard navigation inside a row of interactive chips",
+            "An optional skeleton shimmer, off under reduced motion",
+            "Secondary and tertiary source colours in `/color`, for brands with more than one colour"
+          ]
+        }
+      ]
+    }
+  ]
+}

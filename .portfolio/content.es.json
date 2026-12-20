@@ -1,0 +1,383 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Nic-Soares/my-portfolio/develop/shared/schema/content.v1.json",
+  "name": "Material Design React",
+  "description": "Una biblioteca React de código abierto que implementa Material Design 3 y M3 Expressive con elementos nativos, accesible por defecto y con un tema hecho de variables CSS.",
+  "context": "Biblioteca de código abierto",
+  "heroAlt": "El Storybook de la biblioteca en la página Theme: un selector de color de origen y los esquemas de color claro y oscuro generados a partir de él, con la lista de componentes en la barra lateral",
+  "facts": [
+    {
+      "label": "Rol",
+      "value": "Desarrollador solo — diseño de la API, implementación de M3, pruebas, versiones"
+    },
+    {
+      "label": "Stack",
+      "value": "React 19 · TypeScript · Vite · Lightning CSS · Storybook · Vitest"
+    },
+    {
+      "label": "Año",
+      "value": "2026"
+    },
+    {
+      "label": "Alcance",
+      "value": "22 familias de componentes, design tokens y una API de color en tiempo de ejecución, en npm"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "overview",
+      "title": "Visión general",
+      "sidebarItems": [
+        {
+          "label": "Qué es",
+          "anchorId": "what-it-is"
+        },
+        {
+          "label": "Principios",
+          "anchorId": "principles"
+        },
+        {
+          "label": "Qué incluye",
+          "anchorId": "contents"
+        }
+      ],
+      "content": [
+        {
+          "type": "intro",
+          "id": "what-it-is",
+          "text": "Material Design React es una biblioteca de componentes que sigue la especificación de [Material Design 3](https://m3.material.io), incluido M3 Expressive. Nació de los componentes de este portafolio, extraídos a un paquete propio para que cualquier app React pueda usarlos: botones, chips, menús, pestañas, diálogos, un selector de rango de fechas, navegación, un carrusel. Se publica en npm como `@nic-soares/material-design-react`, con cada componente documentado en Storybook."
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Principios",
+          "id": "principles"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Material Design 3 es la especificación.** Anatomía, variantes, estados y nombres de tokens siguen M3; cualquier desviación queda documentada junto al componente.",
+            "**Nativo primero.** Cada componente renderiza el elemento HTML adecuado — `<button>`, `<a>`, `<dialog>`, `<input>` — y pasa sus props nativas, su `ref` y sus atributos `aria-*`.",
+            "**Accesible por defecto.** Teclado, foco, roles y contraste forman parte de cada componente, y se prueban.",
+            "**El tema es tuyo.** Los componentes solo leen variables CSS `--md-sys-*`: cambia los valores y todos los siguen, sin un provider de tema en JavaScript.",
+            "**Sin dependencias de la app.** No se impone ningún router, i18n ni fuente de iconos: los textos y los iconos entran por props, y los enlaces se renderizan con cualquier router."
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Qué incluye",
+          "id": "contents"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**22 familias de componentes** (34 componentes exportados): botones, botones de icono, grupos de botones conectados y FABs; tarjetas, chips y divisores; menús, select y barra de búsqueda; pestañas, toolbar, top app bar, barra, rail y drawer de navegación; diálogo, tooltip, carrusel, selector de rango de fechas; progreso lineal y circular, skeleton",
+            "**Design tokens** de color, escala tipográfica, forma, elevación, capas de estado, movimiento y clases de tamaño de ventana",
+            "**Fundamentos** que comparte todo componente interactivo: ripple, capa de estado, anillo de foco y slot de icono",
+            "**Un entry point `/color`** que construye un esquema completo a partir de cualquier color de origen, en tiempo de ejecución"
+          ]
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "image",
+                "src": "images/screen-date-range-picker.webp",
+                "alt": "El selector de rango de fechas abierto bajo su campo, con del 17 al 23 de diciembre seleccionado en el calendario y los botones Cancel y OK",
+                "aspectRatio": "3 / 2",
+                "caption": "El selector de rango de fechas sigue la cuadrícula de fechas de WAI-ARIA y toma los nombres de meses y días del locale"
+              }
+            ],
+            [
+              {
+                "type": "image",
+                "src": "images/screen-buttons-dark.webp",
+                "alt": "Botones tonales con un icono de estrella en los cinco tamaños, de extra pequeño a extra grande, en el tema oscuro",
+                "aspectRatio": "3 / 2",
+                "caption": "Los tamaños de botón de M3 Expressive, en el tema oscuro"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Arquitectura",
+      "sidebarItems": [
+        {
+          "label": "Cómo está hecha",
+          "anchorId": "how-its-built"
+        },
+        {
+          "label": "Color",
+          "anchorId": "colour"
+        },
+        {
+          "label": "Movimiento",
+          "anchorId": "motion"
+        },
+        {
+          "label": "Stack",
+          "anchorId": "tech-stack"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Cómo está hecha",
+          "id": "how-its-built"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un único paquete en la raíz del repositorio. Los tokens son propiedades personalizadas de CSS, algunas generadas por scripts; los fundamentos (ripple, capa de estado, anillo de foco) se construyen sobre ellos, y los componentes sobre ambos. Vite en modo biblioteca empaqueta dos entry points ESM — los componentes y `/color` — y un único `styles.css`; `tsc` genera las declaraciones de tipos. React y Material Color Utilities quedan fuera del bundle, instalados junto a él."
+        },
+        {
+          "type": "image",
+          "src": "images/architecture.svg",
+          "alt": "Diagrama: Material Color Utilities y los muelles de M3 Expressive alimentan los generadores de tokens, que escriben las variables CSS --md-sys-*; los fundamentos y los componentes las leen; los componentes y el entry point /color pasan por Vite hasta el paquete de npm, y los componentes también van a la documentación en Storybook",
+          "aspectRatio": "3 / 4"
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Color a partir de un color de origen",
+          "id": "colour"
+        },
+        {
+          "type": "paragraph",
+          "text": "El esquema por defecto se genera con [Material Color Utilities](https://github.com/material-foundation/material-color-utilities) exactamente como lo hace Material Theme Builder, a partir del color base de M3, `#6750A4`: cada rol de color es una variable `--md-sys-color-*`, claro y oscuro mediante `light-dark()` de CSS, en contraste estándar, medio y alto. El tema sigue al sistema; `data-theme` y `data-contrast` lo fijan en cualquier elemento, así que una región puede usar el otro tema. El entry point `/color` hace lo mismo en tiempo de ejecución a partir de cualquier color, con los colores 2021 de Theme Builder o los 2025 de M3 Expressive — y las apps que no lo importan no lo cargan."
+        },
+        {
+          "type": "code",
+          "title": "Tema a partir de cualquier color",
+          "language": "tsx",
+          "code": "import { applyScheme } from \"@nic-soares/material-design-react/color\";\n\napplyScheme(document.documentElement, { sourceColor: \"#63A002\" });"
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Movimiento con muelles",
+          "id": "motion"
+        },
+        {
+          "type": "paragraph",
+          "text": "M3 Expressive mueve las cosas con muelles, definidos por una razón de amortiguación y una rigidez. CSS no tiene muelles, así que un script simula cada uno y lo escribe como un easing `linear()` más el tiempo que tarda en asentarse: `--md-sys-motion-spring-{fast,default,slow}-{spatial,effects}`. Los muelles espaciales pueden pasarse; los de efectos, no. `data-motion=\"standard\"` cambia a los muelles estándar, más tranquilos, y los componentes animados respetan `prefers-reduced-motion`."
+        },
+        {
+          "type": "table",
+          "id": "tech-stack",
+          "headers": [
+            "Capa",
+            "Tecnología"
+          ],
+          "rows": [
+            [
+              "Componentes",
+              "React 19 (peer dependency) · TypeScript"
+            ],
+            [
+              "Estilos",
+              "CSS Modules · Lightning CSS · propiedades personalizadas `--md-sys-*`"
+            ],
+            [
+              "Color",
+              "Material Color Utilities"
+            ],
+            [
+              "Build",
+              "Vite en modo biblioteca (ESM) · `tsc` para las declaraciones"
+            ],
+            [
+              "Documentación",
+              "Storybook con el addon de accesibilidad, en Cloudflare Workers"
+            ],
+            [
+              "Calidad",
+              "Vitest · Testing Library · axe-core · Biome · GitHub Actions"
+            ],
+            [
+              "Versiones",
+              "Changesets · publicación de confianza en npm, con procedencia"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Calidad",
+      "sidebarItems": [
+        {
+          "label": "Definición de hecho",
+          "anchorId": "definition-of-done"
+        },
+        {
+          "label": "Pruebas y accesibilidad",
+          "anchorId": "tests"
+        },
+        {
+          "label": "CI y versiones",
+          "anchorId": "ci-releases"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Una definición de hecho para cada componente",
+          "id": "definition-of-done"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sigue su página de especificación de M3 — anatomía, variantes, estados, medidas — y documenta cualquier desviación",
+            "Renderiza el elemento nativo adecuado y pasa sus props nativas y su `ref`",
+            "Solo lee tokens `--md-sys-*`; los textos, iconos y navegación vienen de props",
+            "El teclado y el foco funcionan, los roles y `aria-*` son correctos, y axe pasa en ambos temas",
+            "Las pruebas cubren su comportamiento, estados y accesibilidad; una página de Storybook muestra cada variante y estado, en claro y en oscuro",
+            "Un changeset lo describe para las notas de versión"
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Pruebas y accesibilidad",
+          "id": "tests"
+        },
+        {
+          "type": "paragraph",
+          "text": "**235 pruebas en 34 archivos** se ejecutan con Vitest y Testing Library. Cada prueba de componente también ejecuta axe-core sobre lo que renderiza, en claro y en oscuro; el contraste de color, que jsdom no puede medir, lo comprueba el addon de accesibilidad de Storybook, en un navegador real. El comportamiento de teclado sigue los patrones de WAI-ARIA — pestañas, menú, combobox de solo selección, cuadrícula de fechas, toolbar — y está cubierto por las pruebas."
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "CI y versiones",
+          "id": "ci-releases"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada pull request ejecuta el mismo pipeline en GitHub Actions:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Paso",
+            "Qué garantiza"
+          ],
+          "rows": [
+            [
+              "Biome · comprobación de tipos",
+              "Lint, formato y tipos limpios"
+            ],
+            [
+              "Tokens generados",
+              "Los tokens de color y movimiento versionados son lo que producen los generadores"
+            ],
+            [
+              "Pruebas con cobertura",
+              "Comportamiento y accesibilidad"
+            ],
+            [
+              "Build · smoke test",
+              "La biblioteca empaquetada se instala en una app Vite limpia, conserva sus estilos y descarta lo que no se usa (tree-shaking)"
+            ],
+            [
+              "Build de Storybook",
+              "Una story rota hace fallar el pull request"
+            ],
+            [
+              "`npm pack --dry-run`",
+              "El paquete solo lleva lo que necesita quien lo usa"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Las versiones y las notas de versión salen de Changesets. Publicar una GitHub Release vuelve a ejecutar las comprobaciones y deja la versión en espera en npm mediante publicación de confianza (OIDC, sin token guardado, con procedencia); solo se hace pública cuando el propietario la aprueba con 2FA. Cada merge en `main` vuelve a desplegar la documentación."
+        }
+      ]
+    },
+    {
+      "id": "repository",
+      "title": "Repositorio",
+      "sidebarItems": [
+        {
+          "label": "Instalación y enlaces",
+          "anchorId": "install-links"
+        },
+        {
+          "label": "Decisiones clave",
+          "anchorId": "key-decisions"
+        },
+        {
+          "label": "Próximos pasos",
+          "anchorId": "next-steps"
+        }
+      ],
+      "content": [
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Instalación y enlaces",
+          "id": "install-links"
+        },
+        {
+          "type": "paragraph",
+          "text": "Requiere React 19 y un navegador con `light-dark()` en CSS: Chrome o Edge 123, Firefox 120, Safari 17.5 o posteriores. Importa la hoja de estilos una vez, en la raíz de la app, y después los componentes."
+        },
+        {
+          "type": "code",
+          "title": "Instalar y usar",
+          "language": "tsx",
+          "code": "// npm install @nic-soares/material-design-react\nimport \"@nic-soares/material-design-react/styles.css\";\nimport { Button } from \"@nic-soares/material-design-react\";\n\nexport function App() {\n  return <Button variant=\"filled\">Save</Button>;\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Código fuente — [GitHub](https://github.com/Nic-Soares/material-design-react)",
+            "Paquete — [npm](https://www.npmjs.com/package/@nic-soares/material-design-react)",
+            "Documentación — [Storybook](https://material-design-react.nicolassoares-santos.workers.dev)"
+          ]
+        },
+        {
+          "type": "header",
+          "level": 2,
+          "text": "Decisiones clave y resultado",
+          "id": "key-decisions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Los tokens son el contrato del tema.** Los componentes solo leen los tokens de sistema de M3, así que el tema es CSS puro: sin provider, sin contexto, y los temas anidados funcionan con un atributo.",
+            "**API nativa primero.** Un `Dialog` es un `<dialog>` modal, un `Button` con `href` es un `<a>`, un `Select` se envía con su formulario: la plataforma se encarga de atrapar el foco, del fondo inerte y de los formularios.",
+            "**Los iconos son slots, no una fuente.** La biblioteca no incluye fuente de iconos ni archivos de fuentes; sirve cualquier conjunto de iconos.",
+            "**Color en tiempo de ejecución en su propio entry point.** Material Color Utilities solo se carga en las apps que importan `/color`.",
+            "**Copiado con fidelidad donde ya existe.** El ripple es un port del de Material Web (Apache-2.0, con su aviso de licencia incluido en el paquete)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "El resultado son cuatro versiones en npm, de `0.1.0` a `0.4.0`, cada una con su changelog, y seis registros de decisiones de arquitectura (ADR) que explican las elecciones anteriores. La biblioteca se queda en `0.x` mientras la API se asienta: un cambio incompatible sube la versión minor."
+        },
+        {
+          "type": "header",
+          "level": 3,
+          "text": "Próximos pasos",
+          "id": "next-steps"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Que este portafolio use la biblioteca en lugar de sus propias copias de los componentes",
+            "Navegación con teclado (roving tabindex) dentro de una fila de chips interactivos",
+            "Un brillo (shimmer) opcional en el skeleton, desactivado con movimiento reducido",
+            "Colores de origen secundario y terciario en `/color`, para marcas con más de un color"
+          ]
+        }
+      ]
+    }
+  ]
+}
